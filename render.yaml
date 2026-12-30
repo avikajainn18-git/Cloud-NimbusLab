@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: nimbuslab-api
+    env: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false
+      - key: ROLL_NO
+        sync: false
+      - key: SEED_DEMO_USERS
+        value: "true"
